@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "../../navigation";
+import { RequestError } from "../../api/request-cache";
 import {
   EPISODE_PROVIDERS,
   getAnimelokStream,
   getChapters,
   getProviderEpisodePlayback,
   getSeriesDetails,
+  type AnimelokStream,
   type EpisodeSubtitleTrack,
   type EpisodeVideoSource,
-  type AnimelokStream,
 } from "../../api/series.api";
 import type {
   SeriesEpisode,
@@ -17,15 +17,15 @@ import type {
   SeriesEpisodeProviderName,
   SeriesEpisodeWatchAudio,
 } from "../../interfaces/Series.interface";
-import { RequestError } from "../../api/request-cache";
-import MediaVideo from "../Commun/MediaVideo";
+import { Link, useParams } from "../../navigation";
 import { SkeletonBlock } from "../Commun/LoadingSkeleton";
+import MediaVideo from "../Commun/MediaVideo";
 
 interface EpisodeChoice {
   provider: SeriesEpisodeProviderName;
   episode: SeriesEpisode;
 }
-
+/*Otaku */
 interface PlayerRouteData {
   key: string;
   title: string;
